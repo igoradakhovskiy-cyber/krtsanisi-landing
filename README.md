@@ -76,9 +76,17 @@ rsync -a --exclude work --exclude i18n --exclude functions ./ /tmp/vrk-site/ && 
 
 Локально форма не отправляет заявки (нет функции Cloudflare) и пишет «не отправлено», это нормально.
 
-## Деплой (Cloudflare Pages, как Liguria и The Reef)
+## Деплой
 
-Репозиторий с содержимым этой папки (без `work/`), проект Pages с Git-интеграцией. `/ge.html` и `/en.html` открываются как `/ge` и `/en`. В `<head>` стоит `noindex`: убрать, когда сайт пойдёт в работу, если нужна индексация.
+Живой адрес для согласования: **https://vr-krtsanisi.pages.dev** (грузинский `/ge`, английский `/en`). Проект Cloudflare Pages `vr-krtsanisi` загружается напрямую через wrangler. К GitHub он не подключён: пуш в репозиторий сайт не обновляет. Репозиторий (приватный): https://github.com/igoradakhovskiy-cyber/krtsanisi-landing.
+
+На сайт уходят только страницы, стили, `app.js`, `img/`, `video/` и `functions/`. README, `i18n/` и `work/` не выкладываются. Обновить сайт после правок:
+
+```bash
+mkdir -p /tmp/vrk-deploy && rsync -a --exclude .DS_Store index.html ge.html en.html privacy.html styles.css tokens.css base.css app.js img video functions /tmp/vrk-deploy/ && cd /tmp/vrk-deploy && npx wrangler pages deploy . --project-name vr-krtsanisi --branch main
+```
+
+После правки `styles.css` или `app.js` поднять номер `?v=` в `index.html` и `privacy.html`, иначе браузеры покажут старую версию. В `<head>` стоит `noindex`: убрать, когда сайт пойдёт в работу, если нужна индексация.
 
 ## Откуда цифры на карте
 

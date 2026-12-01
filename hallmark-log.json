@@ -1,0 +1,71 @@
+[
+ {
+  "mode": "build",
+  "scope": "page",
+  "shape": "liguria-order explorer (by request)",
+  "theme": "custom",
+  "axes": "two-tone/grotesk-sans/cool",
+  "hero": "film, head bottom-left, 16:9 kept on phones",
+  "nav": "night glass bar",
+  "footer": "night band",
+  "imagery": "real photographs, labelled renders, floor plans, a map drawn from OpenStreetMap",
+  "photos": [],
+  "entry": "redesign",
+  "fingerprint": "aurora-night and sea-glass fields, square reef buttons, masterplan camera",
+  "sections": [
+   "hero",
+   "offer",
+   "apartments explorer",
+   "gallery rail",
+   "works and coming cards",
+   "map",
+   "payment",
+   "mfb",
+   "developer",
+   "faq",
+   "request"
+  ],
+  "signature": "masterplan explorer: phase pins, a camera that moves to the phase, building pins with counts, 100 lots",
+  "waived": [
+   "23",
+   "83",
+   "37"
+  ],
+  "prompt": "redesign: Reef video hero and buttons, Aurora Night and Sea Glass gradients, apartments on the masterplan like Liguria, Liguria gallery, photo cards for amenities, map with points, new MFB and developer blocks",
+  "date": "2026-12-01"
+ },
+ {
+  "mode": "build",
+  "scope": "page",
+  "shape": "liguria-order (by request)",
+  "theme": "custom",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Poster",
+  "nav": "sticky night bar",
+  "footer": "night band, logo, anchors, credits",
+  "imagery": "developer photographs (drone and ground), two labelled renders, floor plans from the presentation",
+  "photos": [],
+  "entry": "dated masterplan with built and building pins",
+  "fingerprint": "poster-hero/plan-pins+figures/switcher-units/mosaic/rows-now-next/distances+photo/frame-pair/calc-band/mfb-split/dev-photo/accordion/form",
+  "sections": [
+   "hero",
+   "plan",
+   "units",
+   "gallery",
+   "infra",
+   "location",
+   "frame",
+   "payment",
+   "mfb",
+   "developer",
+   "faq",
+   "contact"
+  ],
+  "signature": "the numbered masterplan with every block group pinned as built or building, with its date",
+  "waived": [
+   "37"
+  ],
+  "prompt": "RU/GE/EN conversion landing for VR Krtsanisi Resort Residence, Tbilisi, cold FB/IG traffic, Liguria Hills structure, Deep Ocean palette",
+  "date": "2026-12-01"
+ }
+]

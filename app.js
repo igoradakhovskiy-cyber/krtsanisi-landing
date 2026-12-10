@@ -6,7 +6,7 @@
 
   const CONFIG = {
     endpoint: '/api/lead',
-    pixelId: '',          // Meta Pixel ID, from the owner
+    pixelId: '1449195123950677', // Meta Pixel ID
     whatsapp: '',         // agency WhatsApp in international format without +, e.g. 995555000000
   };
 
@@ -441,6 +441,10 @@
         fbp: readCookie('_fbp'), fbc: readCookie('_fbc'),
       };
 
+      // Lead fires on every valid submit, before the server answers (GitHub Pages has no /api/lead);
+      // eventID lets the Conversions API deduplicate it once the server side is live.
+      if (window.fbq) window.fbq('track', 'Lead', { content_name: unit || lead.intent, content_category: 'VR Krtsanisi' }, { eventID: 'lead_' + lead.lead_id });
+
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       const slow = setTimeout(() => say(T.sending), 300);
       let ok = false;
@@ -454,7 +458,6 @@
       if (!ok) { say(T.failed, true); return; }
 
       say('');
-      if (window.fbq) window.fbq('track', 'Lead', { content_name: unit || lead.intent, content_category: 'VR Krtsanisi' }, { eventID: 'lead_' + lead.lead_id });
       $('[data-done-title]', form).textContent = T.thanks.replace('%n', lead.name.split(/\s+/)[0]);
       $('[data-done-text]', form).textContent = T.done.replace('%p', prettyPhone(phone));
       $('.leadcard__body', form).hidden = true; $('[data-done]', form).hidden = false;
